@@ -2,7 +2,7 @@ name: CI — CyberEdge Gym
 
 on:
   push:
-    branches: [ "main", "feat/**" ]
+    branches: [ "main", "feat/**", "devin/**" ]
   pull_request:
     branches: [ "main" ]
 
@@ -17,24 +17,24 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Install html-validate
         run: npm install -g html-validate
 
       - name: Validate index.html
-        run: html-validate index.html --config '{"extends":["html-validate:recommended"],"rules":{"no-inline-style":"off","no-trailing-whitespace":"off"}}'
+        run: |
+          printf '%s\n' '{"extends":["html-validate:recommended"],"rules":{"no-inline-style":"off","no-trailing-whitespace":"off"}}' > "$RUNNER_TEMP/htmlvalidate.json"
+          html-validate --config "$RUNNER_TEMP/htmlvalidate.json" index.html
         continue-on-error: true  # Não bloqueia o build por regras cosméticas
 
-  # ── Job 2: Backend Python (quando existir) ──────────────────────────
+  # ── Job 2: Backend Python ──────────────────────────────────────────
   backend-tests:
     name: Backend Tests (FastAPI)
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: backend
-    # Só roda se a pasta backend existir
-    if: ${{ hashFiles('backend/requirements.txt') != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,6 +43,7 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
+          cache-dependency-path: backend/requirements.txt
 
       - name: Install dependencies
         run: pip install -r requirements.txt
