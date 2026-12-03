@@ -37,6 +37,16 @@ test.describe('without JavaScript', () => {
     });
 });
 
+test.describe('with reduced motion on desktop', () => {
+    test.use({ reducedMotion: 'reduce', viewport: { width: 1280, height: 720 } });
+
+    test('keeps the simulated cursor hidden when effects are disabled', async ({ page }) => {
+        await expect(page.locator('#cursor-dot')).toHaveCSS('display', 'none');
+        await expect(page.locator('#cursor-ring')).toHaveCSS('display', 'none');
+        await expect(page.locator('body')).not.toHaveClass(/custom-cursor/);
+    });
+});
+
 test('submits once, only reports success on 201, and works without CDNs', async ({ page }) => {
     let calls = 0;
     let resolveRequest;
