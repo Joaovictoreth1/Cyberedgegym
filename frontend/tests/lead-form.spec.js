@@ -86,6 +86,25 @@ test('does not report HTTP 200 as a created lead', async ({ page }) => {
     await expect(page.getByLabel('Nome do gestor')).toHaveValue(data.nome);
 });
 
+test('uses a new idempotency key when the visitor edits an unconfirmed submission', async ({ page }) => {
+    const requests = [];
+    await page.route(endpoint, async route => {
+        const request = route.request();
+        requests.push({ key: request.headers()['idempotency-key'], body: request.postDataJSON() });
+        await route.fulfill({ status: requests.length === 1 ? 503 : 201, json: {} });
+    });
+    await fill(page);
+    const button = page.getByRole('button', { name: 'Enviar solicitação' });
+    await button.click();
+    await expect(page.getByRole('status')).toHaveText(/Não foi possível confirmar/);
+    await page.getByLabel('Nome da academia').fill('Outra Academia');
+    await button.click();
+    await expect(page.getByRole('status')).toHaveText(/Solicitação recebida/);
+    expect(requests.map(request => request.body)).toEqual([data, { ...data, academia: 'Outra Academia' }]);
+    expect(requests.map(request => request.key)).toEqual([expect.any(String), expect.any(String)]);
+    expect(requests[0].key).not.toBe(requests[1].key);
+});
+
 test('shows the API retry interval without clearing the form', async ({ page }) => {
     await page.route(endpoint, route => route.fulfill({
         status: 429,
