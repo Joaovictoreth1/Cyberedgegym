@@ -20,6 +20,13 @@ test.beforeEach(async ({ page }) => {
     await page.goto('/#contact');
 });
 
+test('exposes one main heading and keeps the contact form in the main landmark', async ({ page }) => {
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { level: 1 })).toHaveText(/THE EDGE\s*IS HERE\./);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect(main.getByLabel('Nome do gestor')).toBeVisible();
+});
+
 test('submits once, only reports success on 201, and works without CDNs', async ({ page }) => {
     let calls = 0;
     let resolveRequest;
