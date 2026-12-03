@@ -68,3 +68,17 @@ test('does not report HTTP 200 as a created lead', async ({ page }) => {
     await expect(page.getByRole('status')).toHaveText(/Não foi possível confirmar/);
     await expect(page.getByLabel('Nome do gestor')).toHaveValue(data.nome);
 });
+
+test('shows the API retry interval without clearing the form', async ({ page }) => {
+    await page.route(endpoint, route => route.fulfill({
+        status: 429,
+        headers: { 'Retry-After': '90', 'Access-Control-Expose-Headers': 'Retry-After' },
+        json: {},
+    }));
+    await fill(page);
+    const button = page.getByRole('button', { name: 'Enviar solicitação' });
+    await button.click();
+    await expect(page.getByRole('status')).toHaveText('Muitas tentativas. Aguarde 90 segundos e tente novamente.');
+    await expect(page.getByLabel('WhatsApp com DDD')).toHaveValue(data.whatsapp);
+    await expect(button).toBeEnabled();
+});
