@@ -14,9 +14,11 @@ ou armazena biometria.
 | Domínio | `backend/service.py` | Criação idempotente e regras de atualização de status |
 | Armazenamento | SQLite WAL, `backend/repository.py` | Transações, índices de filtro e persistência local |
 
-O build gera apenas os arquivos públicos em `dist/`. O CSS é compilado
-localmente. Three.js e Tone.js são optativos e carregados com versões fixas e
-SRI; se estiverem indisponíveis, o formulário continua funcionando.
+O build gera os arquivos públicos em `dist/`, compila o CSS e injeta a
+origem da API no HTML. Sirva `dist/` com `make web`; abrir o `index.html`
+da raiz não inicializa o formulário. Three.js e Tone.js são opcionais e
+carregados com versões fixas e SRI; se estiverem indisponíveis, o formulário
+continua funcionando.
 
 ## Desenvolvimento
 
@@ -24,7 +26,7 @@ Requer Python 3.12, Node.js 24 (>= 24.8) e Make.
 
 ```sh
 make setup
-cp backend/.env.example backend/.env
+test -e backend/.env || cp backend/.env.example backend/.env
 make api                 # http://localhost:8000/docs
 # Em outro terminal:
 make web                 # http://localhost:5500/#contact
@@ -115,6 +117,10 @@ administrativas cross-origin.
    variável `CYBEREDGE_API_URL` com a origem HTTPS da API. O pipeline publica
    `dist/` somente após os checks do backend e do frontend passarem no
    branch `main`. O pipeline do Pages não implanta a API.
+   Para conferir o artefato antes de publicar, execute
+   `CYBEREDGE_API_URL=https://api.example.test npm run build -- --production`,
+   substituindo o exemplo pela origem da sua API. Não inclua caminhos como
+   `/api/contato`: o formulário acrescenta esse caminho ao enviar.
 4. Monitore `/readyz`, 429/503, uso de disco e espaço para backups. Defina
    retenção e descarte de leads e backups conforme a política aplicável.
 
