@@ -27,6 +27,16 @@ test('exposes one main heading and keeps the contact form in the main landmark',
     await expect(main.getByLabel('Nome do gestor')).toBeVisible();
 });
 
+test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('keeps submission disabled and offers an email link', async ({ page }) => {
+        await expect(page.getByRole('button', { name: 'Enviar solicitação' })).toBeDisabled();
+        await expect(page.getByRole('link', { name: 'contato@cyberedgegym.com.br' }))
+            .toHaveAttribute('href', 'mailto:contato@cyberedgegym.com.br');
+    });
+});
+
 test('submits once, only reports success on 201, and works without CDNs', async ({ page }) => {
     let calls = 0;
     let resolveRequest;
