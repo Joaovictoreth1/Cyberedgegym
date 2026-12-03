@@ -162,6 +162,28 @@ def test_status_conflict_and_filtering(client: TestClient, admin_headers: dict[s
         assert client.get(f"/api/leads?{query}", headers=admin_headers).status_code == 422
 
 
+def test_idempotent_retry_preserves_creation_response_after_status_update(
+    client: TestClient, admin_headers: dict[str, str]
+) -> None:
+    headers = {"Idempotency-Key": "normalized-retry-key"}
+    created = client.post("/api/contato", json=LEAD, headers=headers)
+    assert created.status_code == 201
+    lead_id = created.json()["id"]
+    assert (
+        client.patch(f"/api/leads/{lead_id}", json=CHANGE, headers=admin_headers).status_code == 200
+    )
+
+    formatted = LEAD | {
+        "whatsapp": f"({LEAD['whatsapp'][:2]}) {LEAD['whatsapp'][2:]}",
+        "tier": f" {LEAD['tier'].upper()} ",
+    }
+    retry = client.post("/api/contato", json=formatted, headers=headers)
+    assert retry.status_code == 201
+    assert retry.json() == created.json()
+    leads = client.get("/api/leads", headers=admin_headers).json()
+    assert [(lead["id"], lead["status"]) for lead in leads] == [(lead_id, CHANGE["status"])]
+
+
 def test_existing_sqlite_schema_is_upgraded_in_place(settings: Settings) -> None:
     with sqlite3.connect(settings.database_url) as db:
         db.execute(
