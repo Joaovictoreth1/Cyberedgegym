@@ -47,7 +47,11 @@ form.addEventListener('submit', async (event) => {
         } else if (response.status === 422) {
             showNotice('error', 'Confira o nome, a academia, o WhatsApp com DDD e o plano.');
         } else if (response.status === 429) {
-            showNotice('error', 'Muitas tentativas. Aguarde um minuto e tente novamente.');
+            const retryAfter = response.headers.get('Retry-After');
+            const wait = retryAfter && /^[1-9][0-9]{0,3}$/.test(retryAfter)
+                ? `Aguarde ${retryAfter} ${retryAfter === '1' ? 'segundo' : 'segundos'}`
+                : 'Aguarde um pouco';
+            showNotice('error', `Muitas tentativas. ${wait} e tente novamente.`);
         } else {
             showNotice('error', 'Não foi possível confirmar o envio. Tente novamente.');
         }
