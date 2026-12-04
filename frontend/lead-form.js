@@ -6,6 +6,7 @@ const submitButton = form.querySelector('button[type="submit"]');
 const fields = form.querySelectorAll('input, select');
 const config = document.querySelector('meta[name="cyberedge-api"]');
 const endpoint = config.content ? new URL(config.content + '/api/contato') : null;
+const canSubmit = endpoint && typeof globalThis.crypto?.randomUUID === 'function';
 let submitting = false;
 let lastRequest = null;
 
@@ -16,7 +17,7 @@ function showNotice(state, message) {
 
 form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (submitting || !endpoint) return;
+    if (submitting || !canSubmit) return;
 
     const values = new FormData(form);
     const body = JSON.stringify(Object.fromEntries(
@@ -65,8 +66,8 @@ form.addEventListener('submit', async (event) => {
     }
 });
 
-if (endpoint) {
+if (canSubmit) {
     submitButton.disabled = false;
 } else {
-    showNotice('error', 'Formulário indisponível. Escreva para contato@cyberedgegym.com.br.');
+    showNotice('error', 'Formulário indisponível. Use o link de e-mail abaixo.');
 }

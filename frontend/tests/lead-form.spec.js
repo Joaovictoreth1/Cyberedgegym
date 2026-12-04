@@ -37,6 +37,14 @@ test.describe('without JavaScript', () => {
     });
 });
 
+test('offers the email fallback when secure request identifiers are unavailable', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(crypto, 'randomUUID', { value: undefined }));
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Enviar solicitação' })).toBeDisabled();
+    await expect(page.locator('#lead-notice')).toHaveText(/Formulário indisponível/);
+    await expect(page.getByRole('link', { name: 'contato@cyberedgegym.com.br' })).toBeVisible();
+});
+
 test.describe('with reduced motion on desktop', () => {
     test.use({ reducedMotion: 'reduce', viewport: { width: 1280, height: 720 } });
 
