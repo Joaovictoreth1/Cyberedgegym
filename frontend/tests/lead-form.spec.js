@@ -20,6 +20,33 @@ test.beforeEach(async ({ page }) => {
     await page.goto('/#contact');
 });
 
+test('exposes one main heading and keeps the contact form in the main landmark', async ({ page }) => {
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { level: 1 })).toHaveText(/THE EDGE\s*IS HERE\./);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect(main.getByLabel('Nome do gestor')).toBeVisible();
+});
+
+test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('keeps submission disabled and offers an email link', async ({ page }) => {
+        await expect(page.getByRole('button', { name: 'Enviar solicitação' })).toBeDisabled();
+        await expect(page.getByRole('link', { name: 'contato@cyberedgegym.com.br' }))
+            .toHaveAttribute('href', 'mailto:contato@cyberedgegym.com.br');
+    });
+});
+
+test.describe('with reduced motion on desktop', () => {
+    test.use({ reducedMotion: 'reduce', viewport: { width: 1280, height: 720 } });
+
+    test('keeps the simulated cursor hidden when effects are disabled', async ({ page }) => {
+        await expect(page.locator('#cursor-dot')).toHaveCSS('display', 'none');
+        await expect(page.locator('#cursor-ring')).toHaveCSS('display', 'none');
+        await expect(page.locator('body')).not.toHaveClass(/custom-cursor/);
+    });
+});
+
 test('submits once, only reports success on 201, and works without CDNs', async ({ page }) => {
     let calls = 0;
     let resolveRequest;
@@ -67,4 +94,37 @@ test('does not report HTTP 200 as a created lead', async ({ page }) => {
     await page.getByRole('button', { name: 'Enviar solicitação' }).click();
     await expect(page.getByRole('status')).toHaveText(/Não foi possível confirmar/);
     await expect(page.getByLabel('Nome do gestor')).toHaveValue(data.nome);
+});
+
+test('uses a new idempotency key when the visitor edits an unconfirmed submission', async ({ page }) => {
+    const requests = [];
+    await page.route(endpoint, async route => {
+        const request = route.request();
+        requests.push({ key: request.headers()['idempotency-key'], body: request.postDataJSON() });
+        await route.fulfill({ status: requests.length === 1 ? 503 : 201, json: {} });
+    });
+    await fill(page);
+    const button = page.getByRole('button', { name: 'Enviar solicitação' });
+    await button.click();
+    await expect(page.getByRole('status')).toHaveText(/Não foi possível confirmar/);
+    await page.getByLabel('Nome da academia').fill('Outra Academia');
+    await button.click();
+    await expect(page.getByRole('status')).toHaveText(/Solicitação recebida/);
+    expect(requests.map(request => request.body)).toEqual([data, { ...data, academia: 'Outra Academia' }]);
+    expect(requests.map(request => request.key)).toEqual([expect.any(String), expect.any(String)]);
+    expect(requests[0].key).not.toBe(requests[1].key);
+});
+
+test('shows the API retry interval without clearing the form', async ({ page }) => {
+    await page.route(endpoint, route => route.fulfill({
+        status: 429,
+        headers: { 'Retry-After': '90', 'Access-Control-Expose-Headers': 'Retry-After' },
+        json: {},
+    }));
+    await fill(page);
+    const button = page.getByRole('button', { name: 'Enviar solicitação' });
+    await button.click();
+    await expect(page.getByRole('status')).toHaveText('Muitas tentativas. Aguarde 90 segundos e tente novamente.');
+    await expect(page.getByLabel('WhatsApp com DDD')).toHaveValue(data.whatsapp);
+    await expect(button).toBeEnabled();
 });
