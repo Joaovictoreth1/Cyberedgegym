@@ -32,6 +32,8 @@ form.addEventListener('submit', async (event) => {
     fields.forEach(field => { field.disabled = true; });
     form.setAttribute('aria-busy', 'true');
     showNotice('pending', 'Enviando solicitação…');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
 
     try {
         const response = await fetch(endpoint, {
@@ -39,7 +41,7 @@ form.addEventListener('submit', async (event) => {
             headers: { 'Content-Type': 'application/json', 'Idempotency-Key': lastRequest.key },
             body,
             credentials: 'omit',
-            signal: AbortSignal.timeout(8000),
+            signal: controller.signal,
         });
         if (response.status === 201) {
             form.reset();
@@ -59,6 +61,7 @@ form.addEventListener('submit', async (event) => {
     } catch {
         showNotice('error', 'Não foi possível confirmar o envio. Tente novamente.');
     } finally {
+        clearTimeout(timeout);
         submitting = false;
         form.removeAttribute('aria-busy');
         fields.forEach(field => { field.disabled = false; });
