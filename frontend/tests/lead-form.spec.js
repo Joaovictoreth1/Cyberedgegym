@@ -37,6 +37,23 @@ test.describe('without JavaScript', () => {
     });
 });
 
+test('offers the email fallback when secure request identifiers are unavailable', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(crypto, 'randomUUID', { value: undefined }));
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Enviar solicitação' })).toBeDisabled();
+    await expect(page.locator('#lead-notice')).toHaveText(/Formulário indisponível/);
+    await expect(page.getByRole('link', { name: 'contato@cyberedgegym.com.br' })).toBeVisible();
+});
+
+test('can submit when the browser lacks AbortSignal.timeout', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(AbortSignal, 'timeout', { value: undefined }));
+    await page.reload();
+    await page.route(endpoint, route => route.fulfill({ status: 201, json: { id: 1 } }));
+    await fill(page);
+    await page.getByRole('button', { name: 'Enviar solicitação' }).click();
+    await expect(page.getByRole('status')).toHaveText(/Solicitação recebida/);
+});
+
 test.describe('with reduced motion on desktop', () => {
     test.use({ reducedMotion: 'reduce', viewport: { width: 1280, height: 720 } });
 

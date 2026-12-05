@@ -6,6 +6,7 @@ const submitButton = form.querySelector('button[type="submit"]');
 const fields = form.querySelectorAll('input, select');
 const config = document.querySelector('meta[name="cyberedge-api"]');
 const endpoint = config.content ? new URL(config.content + '/api/contato') : null;
+const canSubmit = endpoint && typeof globalThis.crypto?.randomUUID === 'function';
 let submitting = false;
 let lastRequest = null;
 
@@ -16,7 +17,7 @@ function showNotice(state, message) {
 
 form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (submitting || !endpoint) return;
+    if (submitting || !canSubmit) return;
 
     const values = new FormData(form);
     const body = JSON.stringify(Object.fromEntries(
@@ -31,6 +32,8 @@ form.addEventListener('submit', async (event) => {
     fields.forEach(field => { field.disabled = true; });
     form.setAttribute('aria-busy', 'true');
     showNotice('pending', 'Enviando solicitação…');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
 
     try {
         const response = await fetch(endpoint, {
@@ -38,7 +41,7 @@ form.addEventListener('submit', async (event) => {
             headers: { 'Content-Type': 'application/json', 'Idempotency-Key': lastRequest.key },
             body,
             credentials: 'omit',
-            signal: AbortSignal.timeout(8000),
+            signal: controller.signal,
         });
         if (response.status === 201) {
             form.reset();
@@ -58,6 +61,7 @@ form.addEventListener('submit', async (event) => {
     } catch {
         showNotice('error', 'Não foi possível confirmar o envio. Tente novamente.');
     } finally {
+        clearTimeout(timeout);
         submitting = false;
         form.removeAttribute('aria-busy');
         fields.forEach(field => { field.disabled = false; });
@@ -65,8 +69,8 @@ form.addEventListener('submit', async (event) => {
     }
 });
 
-if (endpoint) {
+if (canSubmit) {
     submitButton.disabled = false;
 } else {
-    showNotice('error', 'Formulário indisponível. Escreva para contato@cyberedgegym.com.br.');
+    showNotice('error', 'Formulário indisponível. Use o link de e-mail abaixo.');
 }
