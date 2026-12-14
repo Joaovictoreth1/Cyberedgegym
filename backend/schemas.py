@@ -79,3 +79,9 @@ class LeadResponse(BaseModel):
     whatsapp: str
     tier: Tier
     criado_em: str
+
+
+class LeadStatsResponse(BaseModel):
+    total: int
+    by_status: dict[str, int]
+    by_tier: dict[str, int]

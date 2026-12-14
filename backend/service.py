@@ -2,7 +2,7 @@ from hashlib import sha256
 
 from errors import ApiError
 from repository import IdempotencyConflict, LeadRepository, StatusConflict
-from schemas import LeadCreate, LeadQuery, LeadResponse, LeadUpdate
+from schemas import LeadCreate, LeadQuery, LeadResponse, LeadStatsResponse, LeadUpdate
 
 
 class LeadService:
@@ -37,3 +37,6 @@ class LeadService:
     def delete(self, lead_id: int) -> None:
         if not self.repository.delete(lead_id):
             raise ApiError(404, "lead_not_found", "Lead não encontrado.")
+
+    def stats(self) -> LeadStatsResponse:
+        return self.repository.stats()

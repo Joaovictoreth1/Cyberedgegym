@@ -18,7 +18,7 @@ from starlette.responses import JSONResponse
 from errors import ApiError, error_response
 from middleware import RequestLimitsMiddleware, SecurityHeadersMiddleware
 from repository import LeadRepository
-from schemas import LeadCreate, LeadQuery, LeadResponse, LeadUpdate
+from schemas import LeadCreate, LeadQuery, LeadResponse, LeadStatsResponse, LeadUpdate
 from service import LeadService
 from settings import Settings
 
@@ -133,6 +133,10 @@ def create_app(settings: Settings) -> FastAPI:
     @app.get("/api/leads", tags=["Admin"], dependencies=[Depends(require_admin)])
     def listar_leads(filters: Annotated[LeadQuery, Query()]) -> list[LeadResponse]:
         return service.list(filters)
+
+    @app.get("/api/leads/stats", tags=["Admin"], dependencies=[Depends(require_admin)])
+    def estatisticas_leads() -> LeadStatsResponse:
+        return service.stats()
 
     @app.get("/api/leads/{lead_id}", tags=["Admin"], dependencies=[Depends(require_admin)])
     def obter_lead(lead_id: Annotated[int, Path(ge=1, le=2**63 - 1)]) -> LeadResponse:
