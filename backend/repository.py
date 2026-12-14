@@ -3,7 +3,15 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from schemas import LeadCreate, LeadQuery, LeadResponse, LeadSort, LeadStatus, LeadUpdate
+from schemas import (
+    LeadCreate,
+    LeadQuery,
+    LeadResponse,
+    LeadSort,
+    LeadStatsResponse,
+    LeadStatus,
+    LeadUpdate,
+)
 
 
 class IdempotencyConflict(Exception):
@@ -102,6 +110,11 @@ class LeadRepository:
             ).fetchall()
         return [LeadResponse.model_validate(dict(row)) for row in rows]
 
+    def get(self, lead_id: int) -> LeadResponse | None:
+        with self.connect() as conn:
+            row = conn.execute("SELECT * FROM leads WHERE id = ?", (lead_id,)).fetchone()
+        return LeadResponse.model_validate(dict(row)) if row is not None else None
+
     def update(self, lead_id: int, update: LeadUpdate) -> LeadResponse | None:
         with self.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
@@ -114,3 +127,24 @@ class LeadRepository:
             if conn.execute("SELECT 1 FROM leads WHERE id = ?", (lead_id,)).fetchone():
                 raise StatusConflict
             return None
+
+    def delete(self, lead_id: int) -> bool:
+        with self.connect() as conn:
+            cursor = conn.execute("DELETE FROM leads WHERE id = ?", (lead_id,))
+            return cursor.rowcount > 0
+
+    def stats(self) -> LeadStatsResponse:
+        with self.connect() as conn:
+            total_row = conn.execute("SELECT COUNT(*) AS total FROM leads").fetchone()
+            status_rows = conn.execute(
+                "SELECT status, COUNT(*) AS count FROM leads GROUP BY status"
+            ).fetchall()
+            tier_rows = conn.execute(
+                "SELECT tier, COUNT(*) AS count FROM leads GROUP BY tier"
+            ).fetchall()
+        total = int(total_row["total"]) if total_row is not None else 0
+        return LeadStatsResponse(
+            total=total,
+            by_status={str(row["status"]): int(row["count"]) for row in status_rows},
+            by_tier={str(row["tier"]): int(row["count"]) for row in tier_rows},
+        )

@@ -18,7 +18,7 @@ from starlette.responses import JSONResponse
 from errors import ApiError, error_response
 from middleware import RequestLimitsMiddleware, SecurityHeadersMiddleware
 from repository import LeadRepository
-from schemas import LeadCreate, LeadQuery, LeadResponse, LeadUpdate
+from schemas import LeadCreate, LeadQuery, LeadResponse, LeadStatsResponse, LeadUpdate
 from service import LeadService
 from settings import Settings
 
@@ -134,11 +134,28 @@ def create_app(settings: Settings) -> FastAPI:
     def listar_leads(filters: Annotated[LeadQuery, Query()]) -> list[LeadResponse]:
         return service.list(filters)
 
+    @app.get("/api/leads/stats", tags=["Admin"], dependencies=[Depends(require_admin)])
+    def estatisticas_leads() -> LeadStatsResponse:
+        return service.stats()
+
+    @app.get("/api/leads/{lead_id}", tags=["Admin"], dependencies=[Depends(require_admin)])
+    def obter_lead(lead_id: Annotated[int, Path(ge=1, le=2**63 - 1)]) -> LeadResponse:
+        return service.get(lead_id)
+
     @app.patch("/api/leads/{lead_id}", tags=["Admin"], dependencies=[Depends(require_admin)])
     def atualizar_lead(
         lead_id: Annotated[int, Path(ge=1, le=2**63 - 1)], update: LeadUpdate
     ) -> LeadResponse:
         return service.update(lead_id, update)
+
+    @app.delete(
+        "/api/leads/{lead_id}",
+        status_code=204,
+        tags=["Admin"],
+        dependencies=[Depends(require_admin)],
+    )
+    def remover_lead(lead_id: Annotated[int, Path(ge=1, le=2**63 - 1)]) -> None:
+        service.delete(lead_id)
 
     return app
 
