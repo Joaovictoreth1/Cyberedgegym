@@ -144,6 +144,15 @@ def create_app(settings: Settings) -> FastAPI:
     ) -> LeadResponse:
         return service.update(lead_id, update)
 
+    @app.delete(
+        "/api/leads/{lead_id}",
+        status_code=204,
+        tags=["Admin"],
+        dependencies=[Depends(require_admin)],
+    )
+    def remover_lead(lead_id: Annotated[int, Path(ge=1, le=2**63 - 1)]) -> None:
+        service.delete(lead_id)
+
     return app
 
 

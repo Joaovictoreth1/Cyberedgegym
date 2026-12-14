@@ -33,3 +33,7 @@ class LeadService:
         if lead is None:
             raise ApiError(404, "lead_not_found", "Lead não encontrado.")
         return lead
+
+    def delete(self, lead_id: int) -> None:
+        if not self.repository.delete(lead_id):
+            raise ApiError(404, "lead_not_found", "Lead não encontrado.")

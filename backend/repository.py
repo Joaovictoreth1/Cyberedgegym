@@ -119,3 +119,8 @@ class LeadRepository:
             if conn.execute("SELECT 1 FROM leads WHERE id = ?", (lead_id,)).fetchone():
                 raise StatusConflict
             return None
+
+    def delete(self, lead_id: int) -> bool:
+        with self.connect() as conn:
+            cursor = conn.execute("DELETE FROM leads WHERE id = ?", (lead_id,))
+            return cursor.rowcount > 0
