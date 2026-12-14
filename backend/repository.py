@@ -102,6 +102,11 @@ class LeadRepository:
             ).fetchall()
         return [LeadResponse.model_validate(dict(row)) for row in rows]
 
+    def get(self, lead_id: int) -> LeadResponse | None:
+        with self.connect() as conn:
+            row = conn.execute("SELECT * FROM leads WHERE id = ?", (lead_id,)).fetchone()
+        return LeadResponse.model_validate(dict(row)) if row is not None else None
+
     def update(self, lead_id: int, update: LeadUpdate) -> LeadResponse | None:
         with self.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")

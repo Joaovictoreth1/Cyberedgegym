@@ -19,6 +19,12 @@ class LeadService:
     def list(self, filters: LeadQuery) -> list[LeadResponse]:
         return self.repository.list(filters)
 
+    def get(self, lead_id: int) -> LeadResponse:
+        lead = self.repository.get(lead_id)
+        if lead is None:
+            raise ApiError(404, "lead_not_found", "Lead não encontrado.")
+        return lead
+
     def update(self, lead_id: int, update: LeadUpdate) -> LeadResponse:
         try:
             lead = self.repository.update(lead_id, update)

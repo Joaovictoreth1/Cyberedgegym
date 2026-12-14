@@ -134,6 +134,10 @@ def create_app(settings: Settings) -> FastAPI:
     def listar_leads(filters: Annotated[LeadQuery, Query()]) -> list[LeadResponse]:
         return service.list(filters)
 
+    @app.get("/api/leads/{lead_id}", tags=["Admin"], dependencies=[Depends(require_admin)])
+    def obter_lead(lead_id: Annotated[int, Path(ge=1, le=2**63 - 1)]) -> LeadResponse:
+        return service.get(lead_id)
+
     @app.patch("/api/leads/{lead_id}", tags=["Admin"], dependencies=[Depends(require_admin)])
     def atualizar_lead(
         lead_id: Annotated[int, Path(ge=1, le=2**63 - 1)], update: LeadUpdate
