@@ -63,6 +63,11 @@ class LeadQuery(BaseModel):
     offset: Annotated[int, Field(ge=0, le=100_000)] = 0
     sort: LeadSort = LeadSort.NEWEST
 
+    @field_validator("status", "tier", "sort", mode="before")
+    @classmethod
+    def normalize_enum_query(cls, value: object) -> object:
+        return value.strip().lower() if isinstance(value, str) else value
+
 
 class LeadUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
