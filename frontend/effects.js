@@ -2,7 +2,7 @@
 'use strict';
 
 function initAudio() {
-    let audioInit = false;
+    let audioInit = false;5
 
     // Synth for hover events
     const synthHover = new Tone.PolySynth(Tone.Synth, {
