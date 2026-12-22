@@ -37,12 +37,20 @@ test.describe('without JavaScript', () => {
     });
 });
 
-test.describe('with reduced motion on desktop', () => {
-    test.use({ reducedMotion: 'reduce', viewport: { width: 1280, height: 720 } });
+test.describe('at 360 px with reduced motion and dark appearance', () => {
+    test.use({ reducedMotion: 'reduce', colorScheme: 'dark', viewport: { width: 360, height: 900 } });
 
-    test('keeps the simulated cursor hidden when effects are disabled', async ({ page }) => {
-        await expect(page.locator('#cursor-dot')).toHaveCSS('display', 'none');
-        await expect(page.locator('#cursor-ring')).toHaveCSS('display', 'none');
+    test('keeps navigation and the form visible without motion or horizontal overflow', async ({ page }) => {
+        await page.goto('/');
+        const contact = page.getByRole('navigation').getByRole('link', { name: 'Contato' });
+        await contact.focus();
+        await expect(contact).toHaveCSS('outline-style', 'solid');
+        await page.keyboard.press('Enter');
+        await expect(page).toHaveURL(/#contact$/);
+        await expect(page.getByLabel('Nome do gestor')).toBeInViewport();
+        await expect(page.locator('#edge-form')).toHaveCSS('animation-name', 'none');
+        await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(17, 20, 28)');
+        expect(await page.locator('html').evaluate(element => element.scrollWidth)).toBe(360);
         await expect(page.locator('body')).not.toHaveClass(/custom-cursor/);
     });
 });

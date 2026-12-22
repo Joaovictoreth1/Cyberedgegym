@@ -16,9 +16,9 @@ ou armazena biometria.
 
 O build gera os arquivos públicos em `dist/`, compila o CSS e injeta a
 origem da API no HTML. Sirva `dist/` com `make web`; abrir o `index.html`
-da raiz não inicializa o formulário. Three.js e Tone.js são opcionais e
-carregados com versões fixas e SRI; se estiverem indisponíveis, o formulário
-continua funcionando.
+da raiz não inicializa o formulário. O site usa fontes de sistema, acompanha
+o tema claro ou escuro do navegador e não depende de CDNs. As animações ao
+rolar são opcionais e respeitam a preferência por movimento reduzido.
 
 ## Desenvolvimento
 
