@@ -162,3 +162,70 @@ def test_listar_leads_filtro_tier(client: TestClient, admin_headers: dict[str, s
     leads = response.json()
     assert len(leads) == 1
     assert leads[0]["tier"] == "pro"
+
+
+def test_listar_leads_filtros_case_insensitive(
+    client: TestClient, admin_headers: dict[str, str]
+) -> None:
+    client.post(
+        "/api/contato",
+        json={
+            "nome": "Lead Upper",
+            "academia": "GymUpper",
+            "whatsapp": "11944445555",
+            "tier": "enterprise",
+        },
+    )
+    response = client.get(
+        "/api/leads?tier=ENTERPRISE&status=NOVO&sort=OLDEST", headers=admin_headers
+    )
+    assert response.status_code == 200
+    leads = response.json()
+    assert len(leads) == 1
+    assert leads[0]["tier"] == "enterprise"
+
+
+def test_obter_e_remover_lead_por_id(client: TestClient, admin_headers: dict[str, str]) -> None:
+    created = client.post(
+        "/api/contato",
+        json={
+            "nome": "Lead Unico",
+            "academia": "Gym Unica",
+            "whatsapp": "11955556666",
+            "tier": "pro",
+        },
+    ).json()
+    lead_id = created["id"]
+
+    fetched = client.get(f"/api/leads/{lead_id}", headers=admin_headers)
+    assert fetched.status_code == 200
+    assert fetched.json()["id"] == lead_id
+
+    deleted = client.delete(f"/api/leads/{lead_id}", headers=admin_headers)
+    assert deleted.status_code == 204
+
+    assert client.get(f"/api/leads/{lead_id}", headers=admin_headers).status_code == 404
+    assert client.delete(f"/api/leads/{lead_id}", headers=admin_headers).status_code == 404
+
+
+def test_estatisticas_leads(client: TestClient, admin_headers: dict[str, str]) -> None:
+    empty = client.get("/api/leads/stats", headers=admin_headers)
+    assert empty.status_code == 200
+    assert empty.json() == {"total": 0, "by_status": {}, "by_tier": {}}
+
+    client.post(
+        "/api/contato",
+        json={"nome": "Ana", "academia": "Gym A", "whatsapp": "11911112222", "tier": "start"},
+    )
+    client.post(
+        "/api/contato",
+        json={"nome": "Bruno", "academia": "Gym B", "whatsapp": "11933334444", "tier": "pro"},
+    )
+
+    stats = client.get("/api/leads/stats", headers=admin_headers)
+    assert stats.status_code == 200
+    assert stats.json() == {
+        "total": 2,
+        "by_status": {"novo": 2},
+        "by_tier": {"pro": 1, "start": 1},
+    }
