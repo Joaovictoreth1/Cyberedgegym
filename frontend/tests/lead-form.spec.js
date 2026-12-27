@@ -27,6 +27,12 @@ test('exposes one main heading and keeps the contact form in the main landmark',
     await expect(main.getByLabel('Nome do gestor')).toBeVisible();
 });
 
+test('identifies contact fields for browser autofill', async ({ page }) => {
+    await expect(page.getByLabel('Nome do gestor')).toHaveAttribute('autocomplete', 'name');
+    await expect(page.getByLabel('Nome da academia')).toHaveAttribute('autocomplete', 'organization');
+    await expect(page.getByLabel('WhatsApp com DDD')).toHaveAttribute('autocomplete', 'tel');
+});
+
 test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 
