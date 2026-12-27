@@ -134,6 +134,18 @@ def test_parallel_retries_and_key_conflict(
     assert bad.status_code == 422
 
 
+def test_retry_with_normalized_contact_fields_returns_the_original_lead(client: TestClient) -> None:
+    headers = {"Idempotency-Key": "same-normalized-contact"}
+    first = client.post("/api/contato", json=LEAD, headers=headers)
+    retry = client.post(
+        "/api/contato",
+        json=LEAD | {"nome": " Pessoa Teste ", "whatsapp": "(11) 99999-8888", "tier": " PRO "},
+        headers=headers,
+    )
+    assert first.status_code == retry.status_code == 201
+    assert first.json() == retry.json()
+
+
 def test_status_conflict_and_filtering(client: TestClient, admin_headers: dict[str, str]) -> None:
     ids = [client.post("/api/contato", json=LEAD).json()["id"] for _ in range(3)]
     path = f"/api/leads/{ids[0]}"
