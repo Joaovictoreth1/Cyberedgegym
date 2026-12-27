@@ -74,6 +74,10 @@ chave e conteúdo normalizado, a API devolve novamente a resposta de criação;
 com a mesma chave e outro conteúdo, devolve 409. Use uma chave nova para
 cada solicitação distinta.
 
+No formulário do site, uma tentativa com os mesmos dados reutiliza a chave
+enquanto não houver confirmação. Ao alterar os dados, o formulário usa outra
+chave. Os campos só são limpos quando a API retorna HTTP 201.
+
 ```sh
 curl -fsS http://localhost:8000/api/contato \
   -H 'Content-Type: application/json' \
