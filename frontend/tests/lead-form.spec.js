@@ -71,12 +71,18 @@ test('submits once, only reports success on 201, and works without CDNs', async 
     const button = page.getByRole('button', { name: 'Enviar solicitação' });
     await button.click();
     await expect(button).toBeDisabled();
+    await expect(page.locator('#edge-form')).toHaveAttribute('aria-busy', 'true');
+    for (const label of ['Nome do gestor', 'Nome da academia', 'WhatsApp com DDD', 'Plano de interesse']) {
+        await expect(page.getByLabel(label)).toBeDisabled();
+    }
     await expect(page.getByRole('status')).toHaveText('Enviando solicitação…');
     await expect(page.locator('#analysis-screen')).toHaveClass(/opacity-0/);
     await page.locator('#edge-form').dispatchEvent('submit');
     resolveRequest();
     await expect(page.getByRole('status')).toHaveText(/Solicitação recebida/);
     await expect(page.getByLabel('Nome do gestor')).toHaveValue('');
+    await expect(page.locator('#edge-form')).not.toHaveAttribute('aria-busy', 'true');
+    await expect(page.getByLabel('Nome do gestor')).toBeEnabled();
     expect(calls).toBe(1);
 });
 
