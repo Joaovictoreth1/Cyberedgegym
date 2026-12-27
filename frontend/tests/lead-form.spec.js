@@ -151,6 +151,17 @@ test('uses a new idempotency key when the visitor edits an unconfirmed submissio
     expect(requests[0].key).not.toBe(requests[1].key);
 });
 
+test('uses a generic retry message when the API supplies no valid interval', async ({ page }) => {
+    await page.route(endpoint, route => route.fulfill({
+        status: 429,
+        headers: { 'Retry-After': '0', 'Access-Control-Expose-Headers': 'Retry-After' },
+        json: {},
+    }));
+    await fill(page);
+    await page.getByRole('button', { name: 'Enviar solicitação' }).click();
+    await expect(page.getByRole('status')).toHaveText('Muitas tentativas. Aguarde um pouco e tente novamente.');
+});
+
 test('shows the API retry interval without clearing the form', async ({ page }) => {
     await page.route(endpoint, route => route.fulfill({
         status: 429,
