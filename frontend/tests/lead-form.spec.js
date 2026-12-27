@@ -177,6 +177,17 @@ test('uses a generic retry message when the API supplies no valid interval', asy
     await expect(page.getByRole('status')).toHaveText('Muitas tentativas. Aguarde um pouco e tente novamente.');
 });
 
+test('uses the singular retry interval for one second', async ({ page }) => {
+    await page.route(endpoint, route => route.fulfill({
+        status: 429,
+        headers: { 'Retry-After': '1', 'Access-Control-Expose-Headers': 'Retry-After' },
+        json: {},
+    }));
+    await fill(page);
+    await page.getByRole('button', { name: 'Enviar solicitação' }).click();
+    await expect(page.getByRole('status')).toHaveText('Muitas tentativas. Aguarde 1 segundo e tente novamente.');
+});
+
 test('shows the API retry interval without clearing the form', async ({ page }) => {
     await page.route(endpoint, route => route.fulfill({
         status: 429,
