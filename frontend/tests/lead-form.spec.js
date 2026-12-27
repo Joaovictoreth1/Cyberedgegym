@@ -47,6 +47,15 @@ test.describe('with reduced motion on desktop', () => {
     });
 });
 
+test('main CTA reaches the contact form using the keyboard', async ({ page }) => {
+    await page.goto('/');
+    const cta = page.getByRole('link', { name: 'INICIAR DEPLOY' });
+    await cta.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#contact$/);
+    await expect(page.locator('#edge-form')).toBeVisible();
+});
+
 test('submits once, only reports success on 201, and works without CDNs', async ({ page }) => {
     let calls = 0;
     let resolveRequest;
