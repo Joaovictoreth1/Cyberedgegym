@@ -5,7 +5,8 @@ const notice = document.querySelector('#lead-notice');
 const submitButton = form.querySelector('button[type="submit"]');
 const fields = form.querySelectorAll('input, select');
 const config = document.querySelector('meta[name="cyberedge-api"]');
-const endpoint = config.content ? new URL(config.content + '/api/contato') : null;
+const apiOrigin = config?.content;
+const endpoint = apiOrigin && URL.canParse(apiOrigin) ? new URL('/api/contato', apiOrigin) : null;
 let submitting = false;
 let lastRequest = null;
 
@@ -44,6 +45,9 @@ form.addEventListener('submit', async (event) => {
             form.reset();
             lastRequest = null;
             showNotice('success', 'Solicitação recebida. Nossa equipe entrará em contato.');
+            form.dispatchEvent(new Event('lead:created'));
+        } else if (response.status === 409) {
+            showNotice('error', 'Não foi possível confirmar o envio: a API retornou um conflito. Confira os dados antes de tentar novamente.');
         } else if (response.status === 422) {
             showNotice('error', 'Confira o nome, a academia, o WhatsApp com DDD e o plano.');
         } else if (response.status === 429) {

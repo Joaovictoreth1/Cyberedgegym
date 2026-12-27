@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
     <title>CyberEdge // The Core</title>
     <meta name="description" content="Infraestrutura Edge para Academias. Latência Zero."/>
+    <meta name="cyberedge-api" content="__API_BASE_URL__">
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 
     //site de academia feito por joão victor 
     
@@ -176,6 +178,11 @@
         @keyframes site-fade-in { to { opacity: 1; } }
 
     </style>
+    <style>
+        @media (prefers-reduced-motion: reduce) {
+            #cursor-dot, #cursor-ring { display: none; }
+        }
+    </style>
 </head>
 <body class="antialiased font-sans text-gray-300">
 
@@ -190,7 +197,7 @@
     <div id="cursor-ring" class="hidden lg:block"></div>
 
     <!-- TERMINAL ANALYSIS OVERLAY (Triggers on Form Submit) -->
-    <div id="analysis-screen" class="fixed inset-0 bg-void/95 backdrop-blur-md z-[10000] flex flex-col items-center justify-center transition-all duration-700 opacity-0 pointer-events-none">
+    <div id="analysis-screen" aria-hidden="true" class="fixed inset-0 bg-void/95 backdrop-blur-md z-[10000] flex flex-col items-center justify-center transition-all duration-700 opacity-0 pointer-events-none">
         <div class="w-full max-w-3xl p-8 font-mono text-sm text-cyan-400">
             <div class="flex items-center gap-4 mb-8 border-b border-cyan-400/20 pb-4">
                 <div class="w-2 h-2 bg-magenta-400 animate-pulse"></div>
@@ -223,12 +230,13 @@
             </nav>
         </header>
 
+        <main>
         <!-- HERO SECTION -->
         <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center px-6 pt-20">
             
             <!-- Massive BG Text -->
             <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none select-none z-0">
-                <h1 class="font-sync font-bold text-[25vw] leading-none text-outline opacity-20 whitespace-nowrap">LATENCY</h1>
+                <div aria-hidden="true" class="font-sync font-bold text-[25vw] leading-none text-outline opacity-20 whitespace-nowrap">LATENCY</div>
             </div>
 
             <div class="text-center z-10 w-full max-w-7xl mx-auto flex flex-col items-center">
@@ -240,12 +248,12 @@
 
                 <!-- Glitch Typography -->
                 <h1 class="font-sync font-bold text-[12vw] md:text-[9vw] leading-[0.85] tracking-tighter text-white uppercase cursor-default mb-10 w-full text-center">
-                    <div class="overflow-hidden pb-4">
+                    <span class="block overflow-hidden pb-4">
                         <span class="block transform transition-transform duration-700 hover:scale-[1.02] glitch" data-text="THE EDGE">THE EDGE</span>
-                    </div>
-                    <div class="overflow-hidden">
+                    </span>
+                    <span class="block overflow-hidden">
                         <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-white to-magenta-400">IS HERE.</span>
-                    </div>
+                    </span>
                 </h1>
 
                 <p class="reveal font-sans text-gray-400 text-lg md:text-2xl max-w-2xl font-light leading-relaxed mb-16">
@@ -523,25 +531,25 @@
                 </div>
                 
                 <!-- Terminal Form -->
-                <div class="reveal glass-panel p-8 relative">
+                <div class="glass-panel p-8 relative">
                     <!-- Decorators -->
                     <div class="absolute top-0 left-0 w-4 h-px bg-cyan-400"></div>
                     <div class="absolute top-0 left-0 w-px h-4 bg-cyan-400"></div>
                     <div class="absolute bottom-0 right-0 w-4 h-px bg-cyan-400"></div>
                     <div class="absolute bottom-0 right-0 w-px h-4 bg-cyan-400"></div>
                     
-                    <form id="edge-form" class="space-y-6 flex flex-col h-full justify-center relative z-10">
+                    <form id="edge-form" method="post" class="space-y-6 flex flex-col h-full justify-center relative z-10">
                         <div class="term-line sound-type">
-                            <input type="text" class="term-input" placeholder="NOME_DO_GESTOR" required />
+                            <input type="text" name="nome" aria-label="Nome do gestor" class="term-input" placeholder="NOME_DO_GESTOR" required>
                         </div>
                         <div class="term-line sound-type">
-                            <input type="text" class="term-input" placeholder="NOME_DA_ACADEMIA" required />
+                            <input type="text" name="academia" aria-label="Nome da academia" class="term-input" placeholder="NOME_DA_ACADEMIA" required>
                         </div>
                         <div class="term-line sound-type">
-                            <input type="tel" class="term-input" placeholder="WHATSAPP" required />
+                            <input type="tel" name="whatsapp" aria-label="WhatsApp com DDD" class="term-input" placeholder="WHATSAPP" required>
                         </div>
                         <div class="term-line sound-type">
-                            <select class="term-input" required style="appearance: none; background-color: transparent;">
+                            <select name="tier" aria-label="Plano de interesse" class="term-input" required style="appearance: none; background-color: transparent;">
                                 <option value="" disabled selected>SELECIONE_O_TIER</option>
                                 <option value="start" class="bg-surface">TIER 01 - START (Até 500 alunos)</option>
                                 <option value="pro" class="bg-surface">TIER 02 - PRO (Acima de 1.000 alunos)</option>
@@ -549,13 +557,16 @@
                             </select>
                         </div>
                         
-                        <button type="submit" class="mt-8 sound-click magnetic w-full py-4 font-mono text-[10px] tracking-superwide bg-cyan-400 text-black font-bold hover:bg-white hover:text-black transition-colors duration-300">
+                        <button type="submit" aria-label="Enviar solicitação" disabled class="mt-8 sound-click magnetic w-full py-4 font-mono text-[10px] tracking-superwide bg-cyan-400 text-black font-bold hover:bg-white hover:text-black transition-colors duration-300">
                             EXECUTAR DEPLOY
                         </button>
+                        <p id="lead-notice" role="status" class="font-mono text-sm text-cyan-400"></p>
+                        <noscript><p>Escreva para <a href="mailto:contato@cyberedgegym.com.br">contato@cyberedgegym.com.br</a>.</p></noscript>
                     </form>
                 </div>
             </div>
         </section>
+        </main>
 
         <!-- FOOTER -->
         <footer class="py-12 border-t border-white/5 relative z-10 bg-void">
@@ -862,37 +873,25 @@
         document.querySelectorAll('.scramble-text').forEach(el => scrambleObs.observe(el));
 
 
-        // --- 7. TERMINAL SUBMIT SEQUENCE ---
+        // --- 7. TERMINAL CONFIRMATION SEQUENCE ---
         const form = document.getElementById('edge-form');
         const analysisScreen = document.getElementById('analysis-screen');
         const termContent = document.getElementById('term-content');
         const analysisPct = document.getElementById('analysis-pct');
 
         const analysisLogs = [
-            "ESTABELECENDO CONEXÃO SEGURA (AES-256)...",
-            "VERIFICANDO LATÊNCIA DA REGIÃO ALVO... [OK]",
-            "CALCULANDO VOLUME DE DADOS EDGE...",
-            "ALOCANDO NÓS DE PROCESSAMENTO (NVIDIA T4)...",
-            "GERANDO TOPOLOGIA DE REDE LOCAL...",
-            "ENGENHARIA NOTIFICADA.",
-            "DEPLOYMENT AUTORIZADO."
+            "RESPOSTA DA API RECEBIDA.",
+            "SOLICITAÇÃO REGISTRADA."
         ];
 
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const inputs = form.querySelectorAll('input, select');
-            let valid = true;
-            inputs.forEach(i => { if(!i.value.trim()) valid = false; });
-
-            if(!valid) {
-                showMsg("FALHA: PARÂMETROS OBRIGATÓRIOS AUSENTES.", "error");
-                return;
-            }
+        form.addEventListener('lead:created', () => {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
             // Start Immersive Terminal Analysis
             analysisScreen.classList.remove('opacity-0', 'pointer-events-none');
             if(audioInit) synthBoot.triggerAttackRelease("C2", "2n");
             
+            analysisPct.innerText = '0%';
             termContent.innerHTML = '';
             let logIdx = 0;
             let pct = 0;
@@ -918,13 +917,13 @@
                     
                     setTimeout(() => {
                         analysisScreen.classList.add('opacity-0', 'pointer-events-none');
-                        form.reset();
-                        showMsg("DADOS TRANSMITIDOS. ENGENHARIA A CAMINHO.", "success");
+                        showMsg("SOLICITAÇÃO RECEBIDA.", "success");
                     }, 1500);
                 }
             }, 100);
         });
 
     </script>
+    <script src="./lead-form.js" type="module"></script>
 </body>
 </html>

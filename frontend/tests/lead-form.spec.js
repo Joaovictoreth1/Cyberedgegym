@@ -16,7 +16,7 @@ async function fill(page) {
 }
 
 test.beforeEach(async ({ page }) => {
-    await page.route(/^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//, route => route.abort());
+    await page.route(/^https:\/\/(cdn\.tailwindcss\.com|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//, route => route.abort());
     await page.goto('/#contact');
 });
 
@@ -63,6 +63,7 @@ test('submits once, only reports success on 201, and works without CDNs', async 
     await button.click();
     await expect(button).toBeDisabled();
     await expect(page.getByRole('status')).toHaveText('Enviando solicitação…');
+    await expect(page.locator('#analysis-screen')).toHaveClass(/opacity-0/);
     await page.locator('#edge-form').dispatchEvent('submit');
     resolveRequest();
     await expect(page.getByRole('status')).toHaveText(/Solicitação recebida/);
@@ -86,6 +87,26 @@ test('keeps inputs and reuses the retry key when delivery is unconfirmed', async
     await button.click();
     await expect(page.getByRole('status')).toHaveText(/Solicitação recebida/);
     expect(keys).toEqual([keys[0], keys[0]]);
+});
+
+test('reuses the same key and payload when retrying an unchanged submission after a 409', async ({ page }) => {
+    const requests = [];
+    await page.route(endpoint, async route => {
+        const request = route.request();
+        requests.push({ key: request.headers()['idempotency-key'], body: request.postDataJSON() });
+        await route.fulfill({ status: 409, json: {} });
+    });
+    await fill(page);
+    const button = page.getByRole('button', { name: 'Enviar solicitação' });
+    await button.click();
+    await expect(page.getByRole('status')).toHaveText(/a API retornou um conflito/);
+    await expect(page.getByLabel('Nome do gestor')).toHaveValue(data.nome);
+    await button.click();
+    await expect(page.getByRole('status')).toHaveText(/a API retornou um conflito/);
+    expect(requests).toEqual([
+        { key: expect.any(String), body: data },
+        { key: requests[0].key, body: data },
+    ]);
 });
 
 test('does not report HTTP 200 as a created lead', async ({ page }) => {
