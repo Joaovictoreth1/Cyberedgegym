@@ -107,6 +107,10 @@ administrativas cross-origin.
 - `docker build -t cyberedgegym-api backend`: constrói a imagem de runtime
   multi-stage não-root.
 
+Para validar apenas o frontend localmente, rode `npm run lint` para o HTML e o
+JavaScript, depois `npm run build` e `npm test` para verificar o formulário em
+Chromium. Os testes do formulário simulam as respostas HTTP, sem subir a API.
+
 ## Publicação e operação
 
 1. Suba a imagem da API atrás de um proxy HTTPS. Configure `ADMIN_TOKEN` e
