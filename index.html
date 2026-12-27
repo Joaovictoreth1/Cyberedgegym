@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="bg-[#000000] text-white overflow-x-hidden selection:bg-cyan-400 selection:text-black">
 <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <title>CyberEdge // The Core</title>
-    <meta name="description" content="Infraestrutura Edge para Academias. Latência Zero."/>
+    <meta name="description" content="Infraestrutura Edge para Academias. Latência Zero.">
     <meta name="cyberedge-api" content="__API_BASE_URL__">
     <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 
-    //site de academia feito por joão victor 
-    
+    <!-- Site de academia feito por João Victor -->
+
     <!-- Preconnect & Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&family=Manrope:wght@200..800&family=Syncopate:wght@400;700&display=swap" rel="stylesheet"/>
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&amp;family=Manrope:wght@200..800&amp;family=Syncopate:wght@400;700&amp;display=swap" rel="stylesheet">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -52,11 +52,11 @@
             .text-glow-cyan { text-shadow: 0 0 20px rgba(0, 240, 255, 0.4), 0 0 40px rgba(0, 240, 255, 0.1); }
             .hide-scrollbar::-webkit-scrollbar { display: none; }
             .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-            
+
             /* High-performance reveals */
             .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform, opacity; }
             .reveal.active { opacity: 1; transform: translateY(0); }
-            
+
             .glass-panel {
                 background: rgba(10, 10, 15, 0.3);
                 backdrop-filter: blur(12px);
@@ -71,7 +71,7 @@
         }
 
         body {
-            cursor: none; 
+            cursor: none;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             background-color: #000;
@@ -191,7 +191,7 @@
     <div class="scanlines"></div>
     <div class="vignette"></div>
     <div id="webgl-container"></div>
-    
+
     <!-- CURSOR -->
     <div id="cursor-dot" class="hidden lg:block"></div>
     <div id="cursor-ring" class="hidden lg:block"></div>
@@ -213,7 +213,7 @@
 
     <!-- MAIN APP -->
     <div id="app-content" class="h-screen overflow-y-auto overflow-x-hidden relative z-10 scroll-smooth">
-        
+
         <!-- HEADER -->
         <header class="fixed w-full top-0 z-50 px-6 lg:px-12 py-6 mix-blend-difference flex justify-between items-center pointer-events-none">
             <a href="#hero" class="magnetic sound-hover pointer-events-auto group">
@@ -221,7 +221,7 @@
                     CYBER<span class="text-cyan-400 transition-colors group-hover:text-magenta-400">EDGE</span>
                 </span>
             </a>
-            
+
             <nav class="hidden md:flex gap-12 font-mono text-[10px] tracking-superwide pointer-events-auto">
                 <a href="#about" class="text-gray-400 hover:text-white hover:text-glow-cyan transition-all sound-hover">01.THE_CORE</a>
                 <a href="#arch" class="text-gray-400 hover:text-white hover:text-glow-cyan transition-all sound-hover">02.SERVIÇOS</a>
@@ -233,14 +233,14 @@
         <main>
         <!-- HERO SECTION -->
         <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center px-6 pt-20">
-            
+
             <!-- Massive BG Text -->
             <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none select-none z-0">
                 <div aria-hidden="true" class="font-sync font-bold text-[25vw] leading-none text-outline opacity-20 whitespace-nowrap">LATENCY</div>
             </div>
 
             <div class="text-center z-10 w-full max-w-7xl mx-auto flex flex-col items-center">
-                
+
                 <div class="reveal inline-flex items-center gap-3 px-4 py-1.5 border border-cyan-400/30 bg-cyan-400/5 backdrop-blur-md mb-12">
                     <span class="w-1.5 h-1.5 bg-cyan-400 animate-ping"></span>
                     <span class="font-mono text-[10px] tracking-widest text-cyan-400 uppercase">Edge Computing Protocol Active</span>
@@ -257,18 +257,18 @@
                 </h1>
 
                 <p class="reveal font-sans text-gray-400 text-lg md:text-2xl max-w-2xl font-light leading-relaxed mb-16">
-                    A nuvem é lenta. A nuvem falha. <br class="hidden md:block"/>
+                    A nuvem é lenta. A nuvem falha. <br class="hidden md:block">
                     Trouxemos o servidor <span class="text-white font-medium border-b border-cyan-400 pb-1">para dentro da sua academia.</span>
                 </p>
 
                 <div class="reveal">
-                    <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="magnetic sound-click group relative px-12 py-5 font-mono text-[10px] tracking-superwide bg-white text-black font-bold overflow-hidden transition-colors duration-500 hover:text-white">
+                    <a href="#contact" class="magnetic sound-click group relative inline-block px-12 py-5 font-mono text-[10px] tracking-superwide bg-white text-black font-bold overflow-hidden transition-colors duration-500 hover:text-white">
                         <span class="relative z-10 flex items-center gap-4">
-                            INICIAR DEPLOY 
+                            INICIAR DEPLOY
                             <svg class="w-4 h-4 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                         </span>
-                        <div class="absolute inset-0 bg-cyan-500 transform scale-y-0 group-hover:scale-y-100 transition-transform duration-500 origin-bottom z-0"></div>
-                    </button>
+                        <span aria-hidden="true" class="absolute inset-0 bg-cyan-500 transform scale-y-0 group-hover:scale-y-100 transition-transform duration-500 origin-bottom z-0"></span>
+                    </a>
                 </div>
             </div>
 
@@ -288,7 +288,7 @@
                     <span>Offline First</span> <span class="text-cyan-400 text-glow-cyan">*</span>
                     <span>Hardware Dedicado</span> <span class="text-magenta-400">*</span>
                     <span>Sincronia Global</span> <span class="text-cyan-400 text-glow-cyan">*</span>
-                    
+
                     <!-- Clone for infinite scroll -->
                     <span>Zero Downtime</span> <span class="text-cyan-400 text-glow-cyan">*</span>
                     <span>Latência &lt; 10ms</span> <span class="text-magenta-400">*</span>
@@ -302,7 +302,7 @@
         <!-- ABOUT / THE PROBLEM -->
         <section id="about" class="py-40 relative z-10 px-6 md:px-12">
             <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
-                
+
                 <div class="lg:col-span-7 flex flex-col gap-10">
                     <div class="reveal">
                         <span class="font-mono text-cyan-400 tracking-superwide text-[10px] mb-6 block">// 01_FALHA_SISTÊMICA</span>
@@ -313,7 +313,7 @@
                     <p class="reveal font-sans text-xl text-gray-400 font-light leading-relaxed border-l border-magenta-400/50 pl-6">
                         Depender de uma conexão externa para abrir uma catraca local é engenharia reversa. Se a operadora falhar, sua recepção entra em colapso. O processamento precisa nascer e morrer na borda.
                     </p>
-                    
+
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
                         <div class="glass-panel p-6 reveal sound-hover border-l-2 border-l-magenta-400">
                             <h3 class="font-mono text-white text-xs tracking-widest mb-3">LATÊNCIA DE REDE</h3>
@@ -354,12 +354,12 @@
 
                 <!-- Bento Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[350px]">
-                    
+
                     <!-- Main Card (Span 2) -->
                     <div class="spotlight-card md:col-span-2 reveal tilt-card sound-hover cursor-none">
                         <div class="spotlight-inner p-10 flex flex-col justify-between">
                             <div class="spotlight-content z-10">
-                                <span class="px-3 py-1 bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 font-mono text-[9px] tracking-widest rounded-sm mb-6 inline-block">NÚCLEO FÍSICO & REDES</span>
+                                <span class="px-3 py-1 bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 font-mono text-[9px] tracking-widest rounded-sm mb-6 inline-block">NÚCLEO FÍSICO &amp; REDES</span>
                                 <h3 class="font-sync text-3xl md:text-4xl text-white mb-4">Infraestrutura de TI Completa.</h3>
                                 <p class="font-sans text-gray-400 max-w-md text-lg">Assumimos toda a TI da sua academia. Realizamos a configuração de redes avançadas, instalação de switches de alta performance e todo o cabeamento estruturado necessário para latência zero.</p>
                             </div>
@@ -429,7 +429,7 @@
         <!-- PRICING SECTION -->
         <section id="pricing" class="py-40 relative z-10 px-6 md:px-12 bg-void border-y border-white/5">
             <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,240,255,0.03)_0%,transparent_70%)] pointer-events-none"></div>
-            
+
             <div class="max-w-7xl mx-auto relative z-10">
                 <div class="text-center mb-20">
                     <span class="reveal inline-block font-mono text-magenta-400 tracking-superwide text-[10px] mb-6">// 03_INVESTIMENTO</span>
@@ -438,7 +438,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    
+
                     <!-- PLAN 1 -->
                     <div class="spotlight-card reveal tilt-card sound-hover">
                         <div class="spotlight-inner p-8 flex flex-col h-full bg-panel/80">
@@ -446,12 +446,12 @@
                                 <span class="text-gray-400 font-mono text-[10px] tracking-widest">TIER 01 // SMALL</span>
                                 <h3 class="font-sync text-2xl text-white mt-4 mb-2">START</h3>
                                 <p class="text-cyan-400 font-mono text-xs mb-8">Até 500 alunos</p>
-                                
+
                                 <div class="mb-8 border-b border-white/10 pb-8">
                                     <span class="text-4xl text-white font-sync font-bold">R$ 1.000</span>
                                     <span class="text-gray-500 font-mono text-[10px] tracking-widest"> / TRIMESTRE</span>
                                 </div>
-                                
+
                                 <ul class="space-y-4 font-mono text-[10px] text-gray-400 tracking-wider">
                                     <li class="flex items-start gap-3"><span class="text-cyan-400 mt-0.5">✓</span> Infraestrutura de Redes</li>
                                     <li class="flex items-start gap-3"><span class="text-cyan-400 mt-0.5">✓</span> Criação de App Básico</li>
@@ -472,12 +472,12 @@
                                 <span class="text-cyan-400 font-mono text-[10px] tracking-widest">TIER 02 // MEDIUM</span>
                                 <h3 class="font-sync text-2xl text-white mt-4 mb-2">PRO</h3>
                                 <p class="text-cyan-400 font-mono text-xs mb-8">Acima de 1.000 alunos</p>
-                                
+
                                 <div class="mb-8 border-b border-cyan-400/20 pb-8">
                                     <span class="text-4xl text-white font-sync font-bold">R$ 2.000</span>
                                     <span class="text-gray-500 font-mono text-[10px] tracking-widest"> / TRIMESTRE</span>
                                 </div>
-                                
+
                                 <ul class="space-y-4 font-mono text-[10px] text-gray-300 tracking-wider">
                                     <li class="flex items-start gap-3"><span class="text-cyan-400 mt-0.5">✓</span> Tudo do plano Start</li>
                                     <li class="flex items-start gap-3"><span class="text-cyan-400 mt-0.5">✓</span> Cabeamento Estruturado</li>
@@ -495,17 +495,17 @@
                                 <span class="text-magenta-400 font-mono text-[10px] tracking-widest">TIER 03 // LARGE</span>
                                 <h3 class="font-sync text-2xl text-white mt-4 mb-2">ENTERPRISE</h3>
                                 <p class="text-magenta-400 font-mono text-xs mb-8">Acima de 5.000 alunos</p>
-                                
+
                                 <div class="mb-8 border-b border-white/10 pb-8">
                                     <span class="text-4xl text-white font-sync font-bold">R$ 3.000</span>
                                     <span class="text-gray-500 font-mono text-[10px] tracking-widest"> / BIMESTRE</span>
                                 </div>
-                                
+
                                 <ul class="space-y-4 font-mono text-[10px] text-gray-400 tracking-wider">
                                     <li class="flex items-start gap-3"><span class="text-magenta-400 mt-0.5">✓</span> A Experiência Suprema (Melhor Plano)</li>
                                     <li class="flex items-start gap-3"><span class="text-magenta-400 mt-0.5">✓</span> Arquitetura Multi-Unidades</li>
                                     <li class="flex items-start gap-3"><span class="text-magenta-400 mt-0.5">✓</span> Edge Server Dedicado Premium</li>
-                                    <li class="flex items-start gap-3"><span class="text-magenta-400 mt-0.5">✓</span> Suporte VIP 24/7 (SLA < 2h)</li>
+                                    <li class="flex items-start gap-3"><span class="text-magenta-400 mt-0.5">✓</span> Suporte VIP 24/7 (SLA &lt; 2h)</li>
                                 </ul>
                             </div>
                         </div>
@@ -518,7 +518,7 @@
         <!-- FORM / TERMINAL SECTION -->
         <section id="contact" class="py-40 relative z-10 px-6 md:px-12">
             <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
-                
+
                 <div>
                     <span class="reveal font-mono text-cyan-400 tracking-superwide text-[10px] block mb-6">// 04_INIT_DEPLOYMENT</span>
                     <h2 class="reveal font-sync text-4xl md:text-5xl text-white mb-6">ESTABELECER<br>CONEXÃO</h2>
@@ -529,7 +529,7 @@
                         <li class="flex items-center gap-4"><div class="w-1 h-1 bg-cyan-400"></div> MIGRAÇÃO DE DADOS INCLUSA</li>
                     </ul>
                 </div>
-                
+
                 <!-- Terminal Form -->
                 <div class="glass-panel p-8 relative">
                     <!-- Decorators -->
@@ -537,7 +537,7 @@
                     <div class="absolute top-0 left-0 w-px h-4 bg-cyan-400"></div>
                     <div class="absolute bottom-0 right-0 w-4 h-px bg-cyan-400"></div>
                     <div class="absolute bottom-0 right-0 w-px h-4 bg-cyan-400"></div>
-                    
+
                     <form id="edge-form" method="post" class="space-y-6 flex flex-col h-full justify-center relative z-10">
                         <div class="term-line sound-type">
                             <input type="text" name="nome" aria-label="Nome do gestor" class="term-input" placeholder="NOME_DO_GESTOR" required>
@@ -556,7 +556,7 @@
                                 <option value="enterprise" class="bg-surface">TIER 03 - ENTERPRISE (Acima de 5.000 alunos)</option>
                             </select>
                         </div>
-                        
+
                         <button type="submit" aria-label="Enviar solicitação" disabled class="mt-8 sound-click magnetic w-full py-4 font-mono text-[10px] tracking-superwide bg-cyan-400 text-black font-bold hover:bg-white hover:text-black transition-colors duration-300">
                             EXECUTAR DEPLOY
                         </button>
@@ -586,7 +586,7 @@
     <script>
         // --- 1. AUDIO SYSTEM (Tone.js) ---
         let audioInit = false;
-        
+
         // Synth for hover events
         const synthHover = new Tone.PolySynth(Tone.Synth, {
             oscillator: { type: "sine" },
@@ -744,10 +744,10 @@
             targetY = mouseY * 0.15;
             camera.position.x += (targetX - camera.position.x) * 0.05;
             camera.position.y += (-targetY - camera.position.y) * 0.05;
-            
+
             // Camera Fly-through
             camera.position.z += (targetScrollZ - camera.position.z) * 0.05;
-            
+
             camera.lookAt(0, 0, camera.position.z - 500); // Always look forward
 
             renderer.render(scene, camera);
@@ -784,7 +784,7 @@
                     const elCy = rect.top + rect.height / 2;
                     // Move button
                     el.style.transform = `translate(${(e.clientX - elCx) * 0.2}px, ${(e.clientY - elCy) * 0.2}px)`;
-                    
+
                     // Expand Cursor
                     curRing.style.width = '60px'; curRing.style.height = '60px';
                     curRing.style.backgroundColor = 'rgba(0, 240, 255, 0.1)';
@@ -803,12 +803,12 @@
         // --- 5. 3D TILT CARDS & SPOTLIGHT ---
         document.querySelectorAll('.spotlight-card').forEach(card => {
             const inner = card.querySelector('.spotlight-inner');
-            
+
             card.addEventListener('mousemove', e => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
-                
+
                 // Spotlight glow
                 card.style.setProperty('--mouse-x', `${x}px`);
                 card.style.setProperty('--mouse-y', `${y}px`);
@@ -819,7 +819,7 @@
                     const centerY = rect.height / 2;
                     const rotateX = ((y - centerY) / centerY) * -10; // Max 10 deg
                     const rotateY = ((x - centerX) / centerX) * 10;
-                    
+
                     inner.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
                 }
             });
@@ -855,14 +855,14 @@
                     const original = el.getAttribute('data-text');
                     let iter = 0;
                     clearInterval(el.dataset.interval);
-                    
+
                     el.dataset.interval = setInterval(() => {
                         el.innerText = original.split("").map((l, i) => {
                             if(i < iter) return original[i];
                             if(l === " " || l === ".") return l;
                             return chars[Math.floor(Math.random() * chars.length)];
                         }).join("");
-                        
+
                         if(iter >= original.length) clearInterval(el.dataset.interval);
                         iter += 1/3;
                     }, 30);
@@ -890,7 +890,7 @@
             // Start Immersive Terminal Analysis
             analysisScreen.classList.remove('opacity-0', 'pointer-events-none');
             if(audioInit) synthBoot.triggerAttackRelease("C2", "2n");
-            
+
             analysisPct.innerText = '0%';
             termContent.innerHTML = '';
             let logIdx = 0;
@@ -907,14 +907,14 @@
                     termContent.appendChild(line);
                     // auto scroll
                     termContent.scrollTop = termContent.scrollHeight;
-                    if(audioInit) synthType.triggerAttackRelease("32n"); 
+                    if(audioInit) synthType.triggerAttackRelease("32n");
                     logIdx++;
                 }
 
                 if (pct === 100) {
                     clearInterval(bootInterval);
-                    if(audioInit) synthClick.triggerAttackRelease("C4", "8n"); 
-                    
+                    if(audioInit) synthClick.triggerAttackRelease("C4", "8n");
+
                     setTimeout(() => {
                         analysisScreen.classList.add('opacity-0', 'pointer-events-none');
                         showMsg("SOLICITAÇÃO RECEBIDA.", "success");
