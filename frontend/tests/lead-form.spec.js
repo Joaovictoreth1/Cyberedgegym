@@ -124,6 +124,15 @@ test('reuses the same key and payload when retrying an unchanged submission afte
     ]);
 });
 
+test('shows the validation message and leaves inputs editable on HTTP 422', async ({ page }) => {
+    await page.route(endpoint, route => route.fulfill({ status: 422, json: {} }));
+    await fill(page);
+    await page.getByRole('button', { name: 'Enviar solicitação' }).click();
+    await expect(page.getByRole('status')).toHaveText('Confira o nome, a academia, o WhatsApp com DDD e o plano.');
+    await expect(page.getByLabel('Nome do gestor')).toHaveValue(data.nome);
+    await expect(page.getByLabel('Nome do gestor')).toBeEditable();
+});
+
 test('does not report HTTP 200 as a created lead', async ({ page }) => {
     await page.route(endpoint, route => route.fulfill({ status: 200, json: {} }));
     await fill(page);
