@@ -10,6 +10,12 @@ def test_health_check(client: TestClient) -> None:
     assert data["status"] == "online"
 
 
+def test_readiness_is_public_and_exposes_only_status(client: TestClient) -> None:
+    response = client.get("/readyz")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ready"}
+
+
 # ── POST /api/contato — casos de sucesso ──────────────────────────────
 
 
