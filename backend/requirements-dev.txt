@@ -14,7 +14,7 @@ boolean-py==5.0
     # via license-expression
 build==1.6.1
     # via pip-tools
-cachecontrol==0.15.0
+cachecontrol[filecache]==0.15.0
     # via
     #   cachecontrol
     #   pip-audit
@@ -26,7 +26,7 @@ click==8.5.1
     # via
     #   -c requirements.txt
     #   pip-tools
-coverage==7.17.5
+coverage[toml]==7.17.5
     # via pytest-cov
 cyclonedx-python-lib==11.12.0
     # via pip-audit
@@ -38,9 +38,9 @@ h11==0.16.0
     # via
     #   -c requirements.txt
     #   httpcore2
-httpcore2==2.16.2
+httpcore2==2.18.4
     # via httpx2
-httpx2==2.16.2
+httpx2==2.18.4
     # via -r requirements-dev.in
 idna==3.20
     # via
